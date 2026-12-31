@@ -143,17 +143,18 @@ function ll {
 }
 
 # Git Workflow
-function gstatus { git status }
-function gadd { git add . }
-function gcommit { git commit -m "$($args -join ' ')" }
-function gpush { git push }
-function gpull { git pull }
-function gfetch { git fetch }
-function gbranch { git branch }
-function gdelete { git branch -d $args }
-function gcheckout { git checkout $args }
-function gswitch { git switch $args }
-function gmerge { git merge $args }
+function gcl { git clone $args }
+function gs { git status }
+function ga { git add . }
+function gc { git commit -m "$($args -join ' ')" }
+function gf { git fetch }
+function gps { git push }
+function gpl { git pull }
+function gb { git branch }
+function gbd { git branch -d $args }
+function gco { git checkout $args }
+function gsw { git switch $args }
+function gm { git merge $args }
 
 function lazyg {
     git add .
@@ -161,7 +162,7 @@ function lazyg {
     git push
 }
 
-function gnew { 
+function gn { 
     if ($args.Count -gt 1) { git checkout -b $args[0] $args[1] } else { git checkout -b $args[0] }
 }
 
@@ -203,11 +204,15 @@ function Show-Help {
     Write-Host ''
 
     Write-Host ' [ GIT WORKFLOW ]' -ForegroundColor Yellow
-    Write-Host ($F -f 'gstatus / gadd', 'git status / git add .')
-    Write-Host ($F -f 'gcommit [msg]', 'git commit -m "..."')
+    Write-Host ($F -f 'gcl [url]', 'git clone [url]')
+    Write-Host ($F -f 'gs / ga', 'git status / git add .')
+    Write-Host ($F -f 'gc [msg]', 'git commit -m "..."')
+    Write-Host ($F -f 'gf / gps / gpl', 'git fetch / git push / git pull')
+    Write-Host ($F -f 'gb / gbd', 'git branch / git branch -d')
     Write-Host ($F -f 'lazyg [msg]', 'add + commit + push')
-    Write-Host ($F -f 'gpush / gpull', 'git push / git pull')
-    Write-Host ($F -f 'gnew [name]', 'Create & switch to branch')
+    Write-Host ($F -f 'gco [name]', 'git checkout [name]')
+    Write-Host ($F -f 'gsw [name]', 'git switch [name]')
+    Write-Host ($F -f 'gn [name]', 'Create & switch to branch')
     Write-Host ''
 
     Write-Host ' [ WSL ]' -ForegroundColor Yellow
